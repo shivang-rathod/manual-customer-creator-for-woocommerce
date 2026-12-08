@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: Manual Customer Creator for WooCommerce
+ * Plugin Name: Shivang Manual Customer Creator for WooCommerce
  * Description: Create WooCommerce customers manually, with optional email and billing and shipping details.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Author: Shivang Rathod
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: manual-customer-creator-for-woocommerce
+ * Text Domain: shivang-manual-customer-creator
  * @package ManualCustomerCreator
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }

@@ -15,18 +15,18 @@ final class SRMCC_Admin {
 	}
 	public static function assets( $hook ) {
 		if ( 'users_page_manual-customer-creator' !== $hook ) { return; }
-		wp_enqueue_script( 'srmcc-form', plugins_url( 'admin/form.js', dirname( __DIR__ ) . '/manual-customer-creator.php' ), array(), '1.0.0', true );
+		wp_enqueue_script( 'srmcc-form', plugins_url( 'admin/form.js', dirname( __DIR__ ) . '/manual-customer-creator.php' ), array(), '1.0.1', true );
 		wp_localize_script( 'srmcc-form', 'srmccForm', array( 'domain' => self::domain() ) );
 	}
 	private static function allowed() {
 		return current_user_can( 'create_users' ) && current_user_can( 'manage_woocommerce' ) && in_array( 'customer', array_keys( get_editable_roles() ), true );
 	}
 	public static function menu() {
-		add_users_page( __( 'Add Customer', 'manual-customer-creator-for-woocommerce' ), __( 'Add Customer', 'manual-customer-creator-for-woocommerce' ), 'create_users', 'manual-customer-creator', array( __CLASS__, 'page' ) );
+		add_users_page( __( 'Add Customer', 'shivang-manual-customer-creator' ), __( 'Add Customer', 'shivang-manual-customer-creator' ), 'create_users', 'manual-customer-creator', array( __CLASS__, 'page' ) );
 	}
 	public static function toolbar( $bar ) {
 		if ( ! current_user_can( 'create_users' ) || ! current_user_can( 'manage_woocommerce' ) ) { return; }
-		$bar->add_node( array( 'id' => 'srmcc-new', 'parent' => 'new-content', 'title' => __( 'Customer', 'manual-customer-creator-for-woocommerce' ), 'href' => admin_url( 'users.php?page=manual-customer-creator' ) ) );
+		$bar->add_node( array( 'id' => 'srmcc-new', 'parent' => 'new-content', 'title' => __( 'Customer', 'shivang-manual-customer-creator' ), 'href' => admin_url( 'users.php?page=manual-customer-creator' ) ) );
 	}
 	public static function protect_mail( $result, $atts ) {
 		// Fail closed for messages containing a reserved placeholder recipient.
@@ -44,7 +44,7 @@ final class SRMCC_Admin {
 		return $result;
 	}
 	public static function page() {
-		if ( ! self::allowed() ) { wp_die( esc_html__( 'You do not have permission to create customers.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( ! self::allowed() ) { wp_die( esc_html__( 'You do not have permission to create customers.', 'shivang-manual-customer-creator' ) ); }
 		$fields = array( 'first_name', 'last_name', 'phone', 'email', 'username', 'company', 'address_1', 'address_2', 'city', 'postcode', 'country', 'state' );
 		$values = array_fill_keys( $fields, '' );
 		$base = wc_get_base_location();
@@ -76,9 +76,9 @@ final class SRMCC_Admin {
 		require dirname( __DIR__ ) . '/admin/form.php';
 	}
 	private static function create( $v, $copy, $notify ) {
-		if ( '' === $v['first_name'] ) { return new WP_Error( 'name', __( 'Enter a first name.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( '' === $v['first_name'] ) { return new WP_Error( 'name', __( 'Enter a first name.', 'shivang-manual-customer-creator' ) ); }
 		$digits = preg_replace( '/\D/', '', $v['phone'] );
-		if ( $v['phone'] && ( strlen( $digits ) < 7 || strlen( $digits ) > 15 ) ) { return new WP_Error( 'phone', __( 'Enter a valid phone number.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( $v['phone'] && ( strlen( $digits ) < 7 || strlen( $digits ) > 15 ) ) { return new WP_Error( 'phone', __( 'Enter a valid phone number.', 'shivang-manual-customer-creator' ) ); }
 		if ( $digits ) {
 			// Exact phone lookup only on customer creation. Core user metadata is the canonical storage.
 			// Limit to one ID, without counting or sorting the matching users.
@@ -92,7 +92,7 @@ final class SRMCC_Admin {
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Exact match, limited to one ID on manual submission only.
 				'meta_value'  => $v['phone'],
 			) );
-			if ( $matches ) { return new WP_Error( 'duplicate', __( 'A user already has this exact billing phone number. Check existing customers.', 'manual-customer-creator-for-woocommerce' ) ); }
+			if ( $matches ) { return new WP_Error( 'duplicate', __( 'A user already has this exact billing phone number. Check existing customers.', 'shivang-manual-customer-creator' ) ); }
 		}
 		$stem = strtolower( preg_replace( '/[^a-zA-Z0-9]/', '', remove_accents( $v['first_name'] . $v['last_name'] ) ) );
 		$stem = substr( $stem ?: 'customer', 0, 40 );
@@ -100,7 +100,7 @@ final class SRMCC_Admin {
 		if ( '' === $user ) {
 			$user = $stem;
 			for ( $i = 2; username_exists( $user ); ++$i ) { $user = $stem . $i; }
-		} elseif ( ! validate_username( $user ) || strlen( $user ) > 60 || username_exists( $user ) ) { return new WP_Error( 'username', __( 'Choose a valid, unused username.', 'manual-customer-creator-for-woocommerce' ) ); }
+		} elseif ( ! validate_username( $user ) || strlen( $user ) > 60 || username_exists( $user ) ) { return new WP_Error( 'username', __( 'Choose a valid, unused username.', 'shivang-manual-customer-creator' ) ); }
 		$email = $v['email'];
 		 $placeholder = '' === $email || (bool) preg_match( '/-offline@' . preg_quote( self::domain(), '/' ) . '$/i', $email );
 		if ( '' === $email ) {
@@ -109,11 +109,11 @@ final class SRMCC_Admin {
 			$email = $local . '-offline@' . $domain;
 			for ( $i = 2; email_exists( $email ); ++$i ) { $email = $local . $i . '-offline@' . $domain; }
 		}
-		if ( ! is_email( $email ) || email_exists( $email ) ) { return new WP_Error( 'email', __( 'Enter a valid, unused email address.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( ! is_email( $email ) || email_exists( $email ) ) { return new WP_Error( 'email', __( 'Enter a valid, unused email address.', 'shivang-manual-customer-creator' ) ); }
 		$countries = WC()->countries->get_countries();
-		if ( ! isset( $countries[ $v['country'] ] ) ) { return new WP_Error( 'country', __( 'Select a valid country.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( ! isset( $countries[ $v['country'] ] ) ) { return new WP_Error( 'country', __( 'Select a valid country.', 'shivang-manual-customer-creator' ) ); }
 		$states = WC()->countries->get_states( $v['country'] );
-		if ( $v['state'] && is_array( $states ) && $states && ! isset( $states[ $v['state'] ] ) ) { return new WP_Error( 'state', __( 'Enter the correct state code for the selected country.', 'manual-customer-creator-for-woocommerce' ) ); }
+		if ( $v['state'] && is_array( $states ) && $states && ! isset( $states[ $v['state'] ] ) ) { return new WP_Error( 'state', __( 'Enter the correct state code for the selected country.', 'shivang-manual-customer-creator' ) ); }
 		$id = wp_insert_user( array( 'user_login' => $user, 'user_email' => $email, 'user_pass' => wp_generate_password( 32, true, true ), 'first_name' => $v['first_name'], 'last_name' => $v['last_name'], 'display_name' => trim( $v['first_name'] . ' ' . $v['last_name'] ), 'role' => 'customer' ) );
 		if ( is_wp_error( $id ) ) { return $id; }
 		update_user_meta( $id, '_srmcc_manual_customer', 'yes' );
@@ -126,7 +126,7 @@ final class SRMCC_Admin {
 			}
 			$customer->set_billing_email( $placeholder ? '' : $email );
 			$customer->save();
-		} catch ( Exception $e ) { return new WP_Error( 'save', __( 'The account was created, but address saving failed. Edit the customer in Users before retrying.', 'manual-customer-creator-for-woocommerce' ) ); }
+		} catch ( Exception $e ) { return new WP_Error( 'save', __( 'The account was created, but address saving failed. Edit the customer in Users before retrying.', 'shivang-manual-customer-creator' ) ); }
 		if ( $notify && ! $placeholder ) { wp_new_user_notification( $id, null, 'user' ); }
 		return $id;
 	}
