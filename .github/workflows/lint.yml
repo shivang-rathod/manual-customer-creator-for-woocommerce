@@ -23,3 +23,5 @@ jobs:
             sh -ec 'for f in manual-customer-creator.php includes/class-admin.php admin/form.php; do php -l "$f"; done'
       - name: Check JavaScript syntax
         run: node --check admin/form.js
+      - name: Check directory metadata
+        run: python3 tests/check-directory-metadata.py

@@ -1,4 +1,4 @@
-# Manual Customer Creator for WooCommerce
+# Shivang Customer Desk for WooCommerce
 
 Create WooCommerce customer accounts manually from WordPress admin, even when a customer does not have an email address. Use it to record customers from in-store purchases, phone orders, or WhatsApp sales without sending them through online checkout.
 
@@ -23,10 +23,12 @@ Test on a staging copy of your store before deploying to production.
 
 ## Install from ZIP
 
-1. Download **`manual-customer-creator-for-woocommerce-1.0.0.zip`** from [Releases](../../releases). Choose the plugin asset, not GitHub's automatically generated **Source code** archive.
+1. Use the installable plugin ZIP supplied with your version. For published builds, see [Releases](../../releases) and choose the plugin asset, not GitHub's automatically generated **Source code** archive.
 2. In WordPress admin, go to **Plugins → Add New Plugin → Upload Plugin**.
 3. Select the ZIP, install it, and activate the plugin.
 4. Go to **Users → Add Customer**, enter the customer's details, and select **Create Customer**.
+
+**Upgrading from the old name?** Deactivate the previous Manual Customer Creator build before activating this one. The new ZIP uses a different plugin folder, so WordPress treats it as a separate installation. Customer accounts and their saved details remain.
 
 ## How placeholder email works
 
