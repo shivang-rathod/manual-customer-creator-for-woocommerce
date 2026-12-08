@@ -1,4 +1,4 @@
-=== Shivang Customer Desk for WooCommerce ===
+=== Shivang Manual Customer Creator for WooCommerce ===
 Contributors: shivangrathod
 Tags: woocommerce, customers, offline sales
 Requires at least: 6.5
@@ -33,7 +33,7 @@ No external service is called by this plugin. Optional account notifications use
 
 == Changelog ==
 = 1.0.1 =
-* Renamed to Shivang Customer Desk for WooCommerce and aligned the translation text domain with the proposed directory slug.
+* Renamed to Shivang Manual Customer Creator for WooCommerce and aligned the translation text domain with the proposed directory slug.
 
 = 1.0.0 =
 * Initial manual customer creation workflow.

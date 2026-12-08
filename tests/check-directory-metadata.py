@@ -2,8 +2,8 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-name = 'Shivang Customer Desk for WooCommerce'
-slug = 'shivang-customer-desk-for-woocommerce'
+name = 'Shivang Manual Customer Creator for WooCommerce'
+slug = 'shivang-manual-customer-creator'
 entry = (root / 'manual-customer-creator.php').read_text()
 readme = (root / 'readme.txt').read_text()
 assert f'Plugin Name: {name}\n' in entry, 'Plugin header has the wrong directory name'

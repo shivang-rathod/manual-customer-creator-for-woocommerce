@@ -1,4 +1,4 @@
-# Shivang Customer Desk for WooCommerce
+# Shivang Manual Customer Creator for WooCommerce
 
 Create WooCommerce customer accounts manually from WordPress admin, even when a customer does not have an email address. Use it to record customers from in-store purchases, phone orders, or WhatsApp sales without sending them through online checkout.
 
